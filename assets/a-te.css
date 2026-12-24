@@ -1,0 +1,277 @@
+/* A Tao Echo – a small pause before the work begins. */
+
+/* Cormorant Garamond Italic, bundled locally (SIL Open Font License 1.1). */
+@font-face {
+	font-family: "A Tao Echo";
+	src: url("fonts/cormorant-garamond-400-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+}
+
+#a-te {
+	float: right;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 3px 12px;
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #50575e;
+}
+
+.rtl #a-te {
+	float: left;
+}
+
+/* The echo surfaces slowly, as if from far away. */
+#a-te .a-te-text {
+	display: inline-block;
+	font-family: "A Tao Echo", Georgia, "Times New Roman", serif;
+	font-style: italic;
+	font-size: 19px;
+	letter-spacing: 0.02em;
+	color: #3c434a;
+	animation: a-te-surface 2s ease-out backwards;
+	transition: opacity 0.6s ease, filter 0.6s ease, color 0.6s ease;
+}
+
+/* The rainbow: every echo takes the next colour (all WCAG AA on the admin grey). */
+#a-te[data-color="0"] .a-te-text { color: #b42318; } /* red */
+#a-te[data-color="1"] .a-te-text { color: #a2480a; } /* orange */
+#a-te[data-color="2"] .a-te-text { color: #7d6200; } /* yellow */
+#a-te[data-color="3"] .a-te-text { color: #1e7a3a; } /* green */
+#a-te[data-color="4"] .a-te-text { color: #1d5fb0; } /* blue */
+#a-te[data-color="5"] .a-te-text { color: #4338a8; } /* indigo */
+#a-te[data-color="6"] .a-te-text { color: #7a2e9a; } /* violet */
+
+#a-te.is-fading .a-te-text {
+	opacity: 0;
+	filter: blur(2px);
+}
+
+/* The yin-yang breathes once. */
+#a-te .a-te-symbol {
+	display: inline-block;
+	font-style: normal;
+	font-size: 20px;
+	line-height: 1;
+	opacity: 0.75;
+	cursor: help;
+	animation: a-te-breathe 3s ease-in-out 0.3s 1 backwards;
+}
+
+/* The phrase is a quiet button: click for another echo. */
+#a-te .a-te-echo {
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	cursor: pointer;
+	border-radius: 2px;
+}
+
+#a-te .a-te-echo:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.block-editor-page #a-te {
+	display: none;
+}
+
+/* Today's echo: the dashboard box, off by default (Screen Options). */
+#a_te_daily_echo .inside {
+	margin: 0;
+	padding: 0;
+}
+
+.a-te-daily {
+	margin: 0;
+	padding: 28px 20px 22px;
+	text-align: center;
+	background-color: #fbfbfa;
+	transition: background-color 1s ease;
+}
+
+.a-te-enso {
+	display: block;
+	margin: 0 auto 10px;
+	color: #2c3338;
+	opacity: 0.85;
+}
+
+.a-te-enso-reveal {
+	stroke-dasharray: 100;
+	stroke-dashoffset: 0;
+	animation: a-te-draw 2.4s ease-in-out 0.2s backwards;
+}
+
+.a-te-daily-text {
+	margin: 0 auto;
+	max-width: 30em;
+	font-family: "A Tao Echo", Georgia, "Times New Roman", serif;
+	font-style: italic;
+	font-size: 24px;
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+	color: #3c434a;
+	animation: a-te-surface 2s ease-out 0.6s backwards;
+}
+
+.a-te-daily-sign {
+	margin-top: 12px;
+	font-family: "A Tao Echo", Georgia, "Times New Roman", serif;
+	font-style: italic;
+	font-size: 16px;
+	color: #50575e;
+}
+
+/*
+ * A watercolour wash for each day of the week, in the same hue as the day's colour:
+ * a pale paper, two soft pools of pigment and a touch of light.
+ */
+.a-te-daily[data-color] {
+	background-image:
+		radial-gradient(ellipse 60% 70% at 12% 18%, var(--a-te-pool) 0%, transparent 70%),
+		radial-gradient(ellipse 55% 65% at 90% 85%, var(--a-te-pool) 0%, transparent 72%),
+		radial-gradient(ellipse 45% 40% at 55% 45%, rgba(255, 255, 255, 0.55) 0%, transparent 70%);
+	background-color: var(--a-te-paper);
+}
+
+.a-te-daily[data-color="0"] { --a-te-paper: #fdf1ef; --a-te-pool: #f9dcd7; } /* Monday, red */
+.a-te-daily[data-color="1"] { --a-te-paper: #fdf4ea; --a-te-pool: #f8e2cc; } /* Tuesday, orange */
+.a-te-daily[data-color="2"] { --a-te-paper: #fdf9e8; --a-te-pool: #f5ebc2; } /* Wednesday, yellow */
+.a-te-daily[data-color="3"] { --a-te-paper: #eef8f0; --a-te-pool: #d6ecdb; } /* Thursday, green */
+.a-te-daily[data-color="4"] { --a-te-paper: #edf4fc; --a-te-pool: #d4e4f6; } /* Friday, blue */
+.a-te-daily[data-color="5"] { --a-te-paper: #f0effb; --a-te-pool: #dcd8f4; } /* Saturday, indigo */
+.a-te-daily[data-color="6"] { --a-te-paper: #f7eefa; --a-te-pool: #e8d5f0; } /* Sunday, violet */
+
+.a-te-daily[data-color="0"] .a-te-daily-text { color: #b42318; }
+.a-te-daily[data-color="1"] .a-te-daily-text { color: #a2480a; }
+.a-te-daily[data-color="2"] .a-te-daily-text { color: #7d6200; }
+.a-te-daily[data-color="3"] .a-te-daily-text { color: #1e7a3a; }
+.a-te-daily[data-color="4"] .a-te-daily-text { color: #1d5fb0; }
+.a-te-daily[data-color="5"] .a-te-daily-text { color: #4338a8; }
+.a-te-daily[data-color="6"] .a-te-daily-text { color: #7a2e9a; }
+
+@keyframes a-te-draw {
+	from {
+		stroke-dashoffset: 100;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes a-te-surface {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+	}
+}
+
+@keyframes a-te-breathe {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.75;
+	}
+	50% {
+		transform: scale(1.2);
+		opacity: 1;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	#a-te,
+	.rtl #a-te {
+		float: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#a-te .a-te-text,
+	#a-te .a-te-symbol,
+	.a-te-enso-reveal,
+	.a-te-daily-text {
+		animation: none;
+		transition: none;
+	}
+}
+
+/*
+ * The painted ensō of Today's echo (2.1.0): a brushstroke in the ink of the day.
+ * At every visit the brush draws it, from the loaded ink to the dry end,
+ * then it breathes, very slowly.
+ */
+@property --a-te-sweep {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 360deg;
+}
+
+.a-te-daily[data-color="0"] { --a-te-ink: #b42318; }
+.a-te-daily[data-color="1"] { --a-te-ink: #a2480a; }
+.a-te-daily[data-color="2"] { --a-te-ink: #7d6200; }
+.a-te-daily[data-color="3"] { --a-te-ink: #1e7a3a; }
+.a-te-daily[data-color="4"] { --a-te-ink: #1d5fb0; }
+.a-te-daily[data-color="5"] { --a-te-ink: #4338a8; }
+.a-te-daily[data-color="6"] { --a-te-ink: #7a2e9a; }
+
+.a-te-enso-painted {
+	display: block;
+	width: 84px;
+	height: 84px;
+	margin: 0 auto 10px;
+	background-color: var(--a-te-ink, #2c3338);
+	/* The brush starts at the top, left of the gap, and turns counterclockwise. */
+	-webkit-mask-image: url("enso-echo.png"), conic-gradient(from 42deg, transparent calc(360deg - var(--a-te-sweep)), #000 calc(366deg - var(--a-te-sweep)));
+	mask-image: url("enso-echo.png"), conic-gradient(from 42deg, transparent calc(360deg - var(--a-te-sweep)), #000 calc(366deg - var(--a-te-sweep)));
+	-webkit-mask-size: 100% 100%;
+	mask-size: 100% 100%;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+	animation:
+		a-te-enso-paint 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s backwards,
+		a-te-enso-breathe 9s ease-in-out 3.2s infinite;
+}
+
+@keyframes a-te-enso-paint {
+	from {
+		--a-te-sweep: 0deg;
+	}
+	to {
+		--a-te-sweep: 360deg;
+	}
+}
+
+@keyframes a-te-enso-breathe {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.9;
+	}
+	50% {
+		transform: scale(1.035);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.a-te-enso-painted {
+		animation: none;
+	}
+}
